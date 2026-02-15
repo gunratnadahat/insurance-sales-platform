@@ -1,0 +1,68 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/
+mvnw
+mvnw.cmd
+
+# Spring Boot
+*.log
+*.logs
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node / NPM
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+build/
+.next/
+out/
+
+# Database
+*.db
+*.sqlite
+*.sql.backup
+
+# Docker
+docker-compose.override.yml
+
+# Secrets
+*.key
+*.pem
+*.p12
+secrets/
+credentials/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Testing
+coverage/
+*.coverage
+.pytest_cache/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
