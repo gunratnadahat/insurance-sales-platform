@@ -84,3 +84,29 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
            nativeQuery = true)
     List<Product> findSimilarProducts(@Param("queryEmbedding") String queryEmbedding, @Param("limit") int limit);
 }
+
+/**
+ * Repository for LeadAssignment entity
+ */
+@Repository
+public interface LeadAssignmentRepository extends JpaRepository<LeadAssignment, UUID> {
+    List<LeadAssignment> findByLeadAndIsActiveTrue(Lead lead);
+    List<LeadAssignment> findByAgentAndIsActiveTrue(User agent);
+    Optional<LeadAssignment> findByLeadAndAgentAndIsActiveTrue(Lead lead, User agent);
+    
+    @Query("SELECT la FROM LeadAssignment la WHERE la.agent.id = :agentId AND la.isActive = true")
+    Page<LeadAssignment> findActiveAssignmentsByAgent(@Param("agentId") UUID agentId, Pageable pageable);
+}
+
+/**
+ * Repository for LeadActivityLog entity
+ */
+@Repository
+public interface LeadActivityLogRepository extends JpaRepository<LeadActivityLog, UUID> {
+    List<LeadActivityLog> findByLeadOrderByCreatedAtDesc(Lead lead);
+    List<LeadActivityLog> findByLeadAndActivityType(Lead lead, ActivityType activityType);
+    Page<LeadActivityLog> findByLead(Lead lead, Pageable pageable);
+    
+    @Query("SELECT la FROM LeadActivityLog la WHERE la.lead.id = :leadId ORDER BY la.createdAt DESC")
+    List<LeadActivityLog> findRecentActivitiesByLead(@Param("leadId") UUID leadId);
+}

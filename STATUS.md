@@ -8,7 +8,75 @@
 
 ## ✅ Completed Work
 
-### Chunk 2: Spring Boot Backend Foundation (Current)
+### Chunk 3: Lead Management Service & APIs (Current)
+
+#### 1. DTO Layer
+- ✅ LeadDTO for responses
+- ✅ LeadCreateDTO with validation annotations
+- ✅ LeadUpdateDTO for partial updates
+- ✅ ApiResponse wrapper for consistent API responses
+- ✅ ErrorDetails for standardized error handling
+
+#### 2. Additional Entities
+- ✅ LeadAssignment entity for tracking agent assignments
+- ✅ LeadActivityLog entity for audit trail
+- ✅ Proper relationships and indexes
+
+#### 3. MapStruct Mappers
+- ✅ LeadMapper for entity-DTO conversion
+- ✅ Support for partial updates (IGNORE null values)
+- ✅ Computed fields (fullName)
+
+#### 4. Custom Exceptions
+- ✅ ResourceNotFoundException
+- ✅ ResourceAlreadyExistsException
+- ✅ InvalidStatusTransitionException
+- ✅ UnauthorizedException
+- ✅ BusinessRuleViolationException
+
+#### 5. Service Layer
+- ✅ LeadService with comprehensive business logic:
+  - Create, read, update, soft delete operations
+  - Search and filtering with pagination
+  - Status transition validation
+  - Activity logging integration
+- ✅ ActivityLogService for tracking interactions
+- ✅ LeadAssignmentService for agent assignment logic
+- ✅ Proper transaction management (@Transactional)
+
+#### 6. Repository Extensions
+- ✅ LeadAssignmentRepository with custom queries
+- ✅ LeadActivityLogRepository with activity tracking
+- ✅ Pagination support
+
+#### 7. REST API Controller
+- ✅ LeadController with 9 endpoints:
+  - POST /api/leads - Create lead
+  - GET /api/leads - List all (paginated)
+  - GET /api/leads/{id} - Get by ID
+  - PUT /api/leads/{id} - Update lead
+  - DELETE /api/leads/{id} - Soft delete
+  - GET /api/leads/search - Search by keyword
+  - GET /api/leads/status/{status} - Filter by status
+  - PUT /api/leads/{id}/status - Update status
+  - POST /api/leads/{id}/assign - Assign to agent
+  - GET /api/leads/{id}/activities - Get activity log
+- ✅ Request validation with @Valid
+- ✅ Swagger/OpenAPI annotations
+
+#### 8. Global Exception Handler
+- ✅ ResourceNotFoundException handling (404)
+- ✅ Validation error handling (400)
+- ✅ Runtime exception handling (500)
+- ✅ Standardized error responses
+
+#### 9. Configuration
+- ✅ SecurityConfig with basic setup (JWT pending)
+- ✅ CorsConfig for cross-origin requests
+- ✅ OpenApiConfig for Swagger documentation
+- ✅ Public endpoints configured
+
+### Chunk 2: Spring Boot Backend Foundation
 
 #### 1. Multi-Module Maven Project
 - ✅ Created parent POM with all dependencies
@@ -116,8 +184,65 @@
 
 ## 📋 Next Tasks (Priority Order)
 
-### Chunk 3: Lead Management Service & APIs
+### Chunk 4: Product Management & Vector Search
 **Estimated Time**: 2-3 hours
+
+1. **Product DTOs**
+   - [ ] ProductDTO, ProductCreateDTO, ProductUpdateDTO
+   - [ ] ProductCategoryDTO
+   - [ ] ProductMapper with MapStruct
+
+2. **Service Layer**
+   - [ ] ProductService with CRUD operations
+   - [ ] ProductCategoryService
+   - [ ] EmbeddingService for OpenAI embeddings
+   - [ ] VectorSearchService for RAG recommendations
+
+3. **REST Controllers**
+   - [ ] ProductController with endpoints
+   - [ ] CategoryController with endpoints
+   - [ ] Semantic search endpoint
+
+4. **AI Integration**
+   - [ ] OpenAI embedding generation on product create/update
+   - [ ] Vector similarity search implementation
+   - [ ] Batch embedding generation for existing products
+
+### Chunk 5: Authentication & User Management
+**Estimated Time**: 2-3 hours
+
+1. **Security Implementation**
+   - [ ] JWT token generation and validation
+   - [ ] UserDetailsService implementation
+   - [ ] JWT authentication filter
+   - [ ] Update SecurityConfig for JWT
+
+2. **User Management**
+   - [ ] UserService with business logic
+   - [ ] UserController with endpoints
+   - [ ] Role-based access control
+
+3. **Auth APIs**
+   - [ ] POST /api/auth/register
+   - [ ] POST /api/auth/login
+   - [ ] POST /api/auth/refresh
+   - [ ] GET /api/auth/me
+
+### Chunk 6: Call Scheduling & Management
+**Estimated Time**: 2-3 hours
+
+1. **Call Entities & DTOs**
+   - [ ] CallSchedule entity extensions
+   - [ ] Call DTOs
+   - [ ] CallService implementation
+
+2. **Call Management APIs**
+   - [ ] Schedule call endpoint
+   - [ ] Get scheduled calls
+   - [ ] Update call status
+   - [ ] Call history
+
+### Chunk 3: Lead Management Service & APIs (Completed)
 
 1. **Service Layer**
    - [ ] LeadService with CRUD operations
@@ -263,11 +388,11 @@
 
 ## 🎯 Current Focus
 
-**Primary Goal**: Implement Lead Management Service and REST APIs
+**Primary Goal**: Implement Product Management with Vector Search for RAG
 
 **Blockers**: None
 
-**Dependencies**: None - Backend structure ready for implementation
+**Dependencies**: None - Lead APIs ready for testing
 
 ---
 
@@ -282,19 +407,22 @@
 | Backend Entities | ✅ Complete | 100% |
 | Backend Repositories | ✅ Complete | 100% |
 | Backend Configuration | ✅ Complete | 100% |
-| Service Layer | ⏳ Not Started | 0% |
-| REST APIs | ⏳ Not Started | 0% |
+| Lead Service Layer | ✅ Complete | 100% |
+| Lead REST APIs | ✅ Complete | 100% |
+| Exception Handling | ✅ Complete | 100% |
+| Product Management | ⏳ Not Started | 0% |
+| Vector Search/RAG | ⏳ Not Started | 0% |
 | Authentication | ⏳ Not Started | 0% |
-| AI Integration | ⏳ Not Started | 0% |
+| AI Voice Integration | ⏳ Not Started | 0% |
 | Frontend | ⏳ Not Started | 0% |
 
-**Overall Progress**: 35% (Foundation + Backend Structure Complete)
+**Overall Progress**: 55% (Lead Management Complete)
 
 ---
 
 ## 🔄 Recent Changes
 
-See `/versions/v0.2.0-spring-boot-backend.md` for detailed changelog of Chunk 2.
+See `/versions/v0.3.0-lead-management-apis.md` for detailed changelog of Chunk 3.
 
 ---
 
@@ -336,24 +464,53 @@ docker-compose down
 
 ## 📝 Notes
 
-- **Database schema**: Production-ready with proper indexes and constraints
-- **Multi-module structure**: Clear separation of concerns (core, repository, service, api)
-- **Spring AI configured**: Ready for OpenAI integration
-- **Vector search ready**: PGVector support for RAG-based recommendations
-- **Security configured**: JWT authentication setup (implementation pending)
-- **All sensitive configuration externalized**: Uses environment variables
-- **Audit logging**: Complete logging for compliance requirements
-- **API documentation**: Springdoc OpenAPI integration ready
+- **Lead Management APIs**: Fully functional with 9 REST endpoints
+- **Activity Logging**: Automatic tracking of all lead interactions
+- **Status Transitions**: Validated state machine for lead lifecycle
+- **Soft Delete**: Leads marked as REJECTED instead of hard delete
+- **Pagination**: All list endpoints support Spring Data pagination
+- **Validation**: Comprehensive input validation with @Valid
+- **Exception Handling**: Standardized error responses across all endpoints
+- **OpenAPI Docs**: Swagger UI available at /swagger-ui.html
+- **Security**: Basic setup complete (JWT implementation in Chunk 5)
+- **CORS**: Configured for frontend integration
+
+## 🧪 Testing the APIs
+
+Once the application is running, you can test the Lead APIs:
+
+```bash
+# Create a lead
+curl -X POST http://localhost:8080/api/leads \
+  -H "Content-Type: application/json" \
+  -d '{
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.com",
+    "phone": "+919876543210",
+    "age": 35,
+    "source": "WEBSITE"
+  }'
+
+# Get all leads
+curl http://localhost:8080/api/leads
+
+# Search leads
+curl "http://localhost:8080/api/leads/search?keyword=john"
+
+# Update lead status
+curl -X PUT "http://localhost:8080/api/leads/{id}/status?status=CONTACTED"
+```
 
 ---
 
 ## 🤝 Next Session Plan
 
-1. Implement LeadService with business logic
-2. Create Lead DTOs and MapStruct mappers
-3. Implement LeadController with REST endpoints
-4. Add global exception handler
-5. Write unit tests for service layer
-6. Test APIs using Swagger UI
+1. Create Product and ProductCategory DTOs
+2. Implement ProductService with embedding generation
+3. Create EmbeddingService using Spring AI OpenAI
+4. Implement VectorSearchService for RAG recommendations
+5. Create ProductController with semantic search
+6. Test vector similarity search
 
 **Estimated Duration**: 2-3 hours
