@@ -1,0 +1,140 @@
+spring:
+  application:
+    name: insurance-platform-api
+  
+  profiles:
+    active: ${APP_ENV:dev}
+  
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:insurance_platform}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    open-in-view: false
+  
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+    default-property-inclusion: non_null
+  
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE_MB:10}MB
+      max-request-size: ${MAX_FILE_SIZE_MB:10}MB
+
+# Server Configuration
+server:
+  port: ${APP_PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on_param
+    include-exception: false
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,application/json,application/javascript
+
+# Application Configuration
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:change-this-to-a-random-jwt-secret-key-for-production}
+      expiration-hours: ${JWT_EXPIRATION_HOURS:24}
+  
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:3001}
+  
+  upload:
+    directory: ${UPLOAD_DIR:./uploads}
+  
+  call:
+    max-duration-seconds: ${MAX_CALL_DURATION_SECONDS:600}
+    max-retries: ${MAX_CALL_RETRIES:3}
+    retry-interval-seconds: ${CALL_RETRY_INTERVAL_SECONDS:3600}
+  
+  vector-search:
+    similarity-threshold: ${VECTOR_SEARCH_SIMILARITY_THRESHOLD:0.7}
+    max-results: ${MAX_SIMILAR_PRODUCTS:5}
+
+# OpenAI Configuration (Spring AI)
+spring:
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4-turbo-preview}
+          temperature: 0.7
+          max-tokens: 2000
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+
+# Twilio Configuration
+twilio:
+  account-sid: ${TWILIO_ACCOUNT_SID:}
+  auth-token: ${TWILIO_AUTH_TOKEN:}
+  phone-number: ${TWILIO_PHONE_NUMBER:}
+
+# Email Configuration (SendGrid)
+sendgrid:
+  api-key: ${SENDGRID_API_KEY:}
+  from-email: ${SENDGRID_FROM_EMAIL:noreply@insurance-platform.com}
+  from-name: ${SENDGRID_FROM_NAME:Insurance Platform}
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.insurance.platform: ${LOG_LEVEL:INFO}
+    org.springframework.web: INFO
+    org.springframework.security: INFO
+    org.hibernate.SQL: ${LOG_LEVEL:INFO}
+    org.hibernate.type.descriptor.sql.BasicBinder: ${LOG_LEVEL:INFO}
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: ${LOG_FILE:./logs/application.log}
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# Springdoc OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
