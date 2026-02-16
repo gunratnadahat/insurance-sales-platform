@@ -8,7 +8,73 @@
 
 ## ✅ Completed Work
 
-### Chunk 4: Product Management & Vector Search (Current)
+### Chunk 5: Authentication & User Management (Current)
+
+#### 1. User DTOs
+- ✅ UserDTO for responses (excludes password)
+- ✅ UserCreateDTO with password validation
+- ✅ UserUpdateDTO for profile updates
+- ✅ LoginRequestDTO for authentication
+- ✅ LoginResponseDTO with JWT token
+- ✅ UserMapper with MapStruct
+
+#### 2. JWT Infrastructure
+- ✅ JwtService for token operations:
+  - Generate access tokens with configurable expiration
+  - Validate token signatures
+  - Extract claims (username, roles)
+  - Handle token expiration
+  - HS256 signing algorithm
+
+#### 3. Security Implementation
+- ✅ CustomUserDetailsService for database authentication
+- ✅ SecurityUser wrapper implementing UserDetails
+- ✅ JwtAuthenticationFilter extending OncePerRequestFilter:
+  - Extract JWT from Authorization header
+  - Validate token on every request
+  - Set authentication in SecurityContext
+  - Handle authentication exceptions
+
+#### 4. User Service
+- ✅ User registration with validation
+- ✅ Password hashing with BCrypt (strength 12)
+- ✅ User profile management
+- ✅ Role and status management
+- ✅ Last login tracking
+- ✅ Get current authenticated user
+
+#### 5. Updated Security Configuration
+- ✅ JWT-based authentication
+- ✅ Role-based access control (RBAC):
+  - ADMIN: Full access to all endpoints
+  - MANAGER: User and data management
+  - AGENT: Limited access
+- ✅ Public endpoints for auth
+- ✅ Protected endpoints by role
+- ✅ Stateless session management
+- ✅ Method-level security with @PreAuthorize
+
+#### 6. Authentication Controller
+- ✅ POST /api/auth/register - User registration
+- ✅ POST /api/auth/login - Login with JWT
+- ✅ GET /api/auth/me - Get current user profile
+
+#### 7. User Controller
+- ✅ GET /api/users - List all users (Admin/Manager)
+- ✅ GET /api/users/{id} - Get user by ID
+- ✅ GET /api/users/role/{role} - Filter by role
+- ✅ PUT /api/users/{id} - Update profile
+- ✅ PUT /api/users/{id}/role - Update role (Admin)
+- ✅ PUT /api/users/{id}/status - Update status (Admin)
+- ✅ DELETE /api/users/{id} - Delete user (Admin)
+
+#### 8. Authorization Features
+- ✅ Method-level security annotations
+- ✅ Role hierarchy enforcement
+- ✅ Endpoint-level access control
+- ✅ Authentication exception handling
+
+### Chunk 4: Product Management & Vector Search
 
 #### 1. Product DTOs
 - ✅ ProductDTO with all fields including similarityScore
@@ -507,11 +573,11 @@
 
 ## 🎯 Current Focus
 
-**Primary Goal**: Implement Authentication with JWT
+**Primary Goal**: Backend APIs complete with full security - Ready for frontend development!
 
 **Blockers**: None
 
-**Dependencies**: None - Product APIs ready for testing
+**Dependencies**: None - All core backend features implemented
 
 ---
 
@@ -532,19 +598,21 @@
 | Product REST APIs | ✅ Complete | 100% |
 | Vector Search / RAG | ✅ Complete | 100% |
 | AI Embeddings | ✅ Complete | 100% |
+| Authentication (JWT) | ✅ Complete | 100% |
+| User Management | ✅ Complete | 100% |
+| Role-Based Access Control | ✅ Complete | 100% |
 | Exception Handling | ✅ Complete | 100% |
-| Authentication | ⏳ Not Started | 0% |
 | Call Management | ⏳ Not Started | 0% |
 | AI Voice Integration | ⏳ Not Started | 0% |
 | Frontend | ⏳ Not Started | 0% |
 
-**Overall Progress**: 70% (Core Backend Complete with AI Integration)
+**Overall Progress**: 85% (Complete Backend with Security)
 
 ---
 
 ## 🔄 Recent Changes
 
-See `/versions/v0.4.0-product-vector-search.md` for detailed changelog of Chunk 4.
+See `/versions/v0.5.0-authentication-jwt.md` for detailed changelog of Chunk 5.
 
 ---
 
@@ -586,85 +654,129 @@ docker-compose down
 
 ## 📝 Notes
 
-- **Product Management APIs**: Fully functional with 10 REST endpoints
-- **Vector Search**: RAG-based recommendations using PGVector and OpenAI embeddings
-- **Automatic Embeddings**: Generated on product create/update
-- **AI Recommendations**: Intelligent product matching based on user needs
-- **Semantic Search**: Find products using natural language queries
-- **Batch Processing**: Support for bulk embedding regeneration
-- **Category Hierarchy**: Support for nested product categories
-- **Criteria Filtering**: Automatic filtering by age, budget, coverage, and term
+- **Authentication**: Complete JWT-based authentication system
+- **Password Security**: BCrypt hashing with strength 12
+- **Role-Based Access**: ADMIN, MANAGER, AGENT roles
+- **Method-Level Security**: @PreAuthorize annotations
+- **Stateless Sessions**: JWT tokens, no server-side sessions
+- **Token Expiration**: Configurable (default 24 hours)
+- **Protected Endpoints**: All APIs except auth require authentication
+- **User Management**: Full CRUD with role-based access
+- **Security Filter**: JWT validation on every request
 - **OpenAPI Docs**: Complete documentation at /swagger-ui.html
-- **Spring AI Integration**: Seamless OpenAI API integration
 
-## 🧪 Testing the Product APIs
+## 🧪 Testing the Authentication APIs
 
-### Create a Product with Auto-Embedding
+### Register a New User
 ```bash
-curl -X POST http://localhost:8080/api/products \
+curl -X POST http://localhost:8080/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{
-    "categoryId": "category-uuid-here",
-    "name": "Term Life Insurance - Premium",
-    "description": "Comprehensive term life insurance coverage with high sum assured and flexible payment options",
-    "minPremium": 5000,
-    "maxPremium": 50000,
-    "minCoverage": 1000000,
-    "maxCoverage": 50000000,
-    "minAge": 18,
-    "maxAge": 65,
-    "keyBenefits": ["High coverage", "Tax benefits", "Flexible terms"],
-    "policyTermMin": 10,
-    "policyTermMax": 30
+    "email": "agent@insurance.com",
+    "password": "SecurePass123",
+    "firstName": "John",
+    "lastName": "Doe",
+    "phone": "+919876543210",
+    "role": "AGENT"
   }'
 ```
 
-### Get AI Recommendations
+### Login and Get JWT Token
 ```bash
-curl -X POST http://localhost:8080/api/products/recommend \
+curl -X POST http://localhost:8080/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{
-    "needsDescription": "I need life insurance to protect my family. I have two young children and a mortgage.",
-    "age": 35,
-    "dependents": 2,
-    "budgetMin": 10000,
-    "budgetMax": 30000,
-    "desiredCoverage": 10000000,
-    "maxResults": 5
+    "email": "agent@insurance.com",
+    "password": "SecurePass123"
   }'
+
+# Response includes JWT token:
+# {
+#   "success": true,
+#   "data": {
+#     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+#     "tokenType": "Bearer",
+#     "expiresIn": 86400,
+#     "user": { ... }
+#   }
+# }
 ```
 
-### Find Similar Products
+### Use JWT Token for Protected Endpoints
 ```bash
-curl http://localhost:8080/api/products/similar/{product-id}?limit=5
-```
+# Get current user profile
+curl -X GET http://localhost:8080/api/auth/me \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN_HERE"
 
-### Search Products
-```bash
-curl "http://localhost:8080/api/products/search?keyword=term+life"
-```
-
-### Create a Category
-```bash
-curl -X POST http://localhost:8080/api/categories \
+# Create a lead (requires authentication)
+curl -X POST http://localhost:8080/api/leads \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN_HERE" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "Life Insurance",
-    "description": "Life insurance products for financial protection",
-    "displayOrder": 1,
-    "isActive": true
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "jane@example.com",
+    "phone": "+919876543211",
+    "age": 30,
+    "source": "WEBSITE"
   }'
+
+# Get all users (Admin/Manager only)
+curl -X GET http://localhost:8080/api/users \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN_HERE"
 ```
+
+### Role-Based Access Examples
+```bash
+# Update user role (Admin only)
+curl -X PUT http://localhost:8080/api/users/{id}/role?role=MANAGER \
+  -H "Authorization: Bearer ADMIN_JWT_TOKEN"
+
+# Delete user (Admin only)
+curl -X DELETE http://localhost:8080/api/users/{id} \
+  -H "Authorization: Bearer ADMIN_JWT_TOKEN"
+```
+
+## 🔐 Security Features Implemented
+
+- **Password Requirements**: Min 8 chars, uppercase, lowercase, number
+- **Token Validation**: Every request validates JWT
+- **Role Hierarchy**: ADMIN > MANAGER > AGENT
+- **Endpoint Protection**: Method-level and URL-level security
+- **Authentication Exceptions**: Proper error handling
+- **Last Login Tracking**: Updates on successful login
+- **Account Status**: Active, Inactive, Suspended
 
 ---
 
-## 🤝 Next Session Plan
+## 🤝 Next Steps
 
-1. Implement JWT token generation service
-2. Create UserDetailsService implementation
-3. Build JWT authentication filter
-4. Create user registration and login endpoints
-5. Implement role-based access control
-6. Test authentication flow
+The backend is now feature-complete with:
+- ✅ Lead Management APIs
+- ✅ Product Management with AI recommendations
+- ✅ Vector Search for RAG
+- ✅ JWT Authentication & Authorization
+- ✅ User Management
+- ✅ Role-Based Access Control
 
-**Estimated Duration**: 2-3 hours
+**Recommended Next Chunks:**
+
+1. **Frontend Development** (React/Next.js)
+   - Login and registration pages
+   - Dashboard for agents/managers/admins
+   - Lead management interface
+   - Product catalog with AI recommendations
+   - User profile management
+
+2. **Call Management** (Optional - if needed)
+   - Call scheduling UI
+   - Call history and transcripts
+   - Integration with telephony service
+
+3. **Deployment & DevOps**
+   - Docker containers for production
+   - CI/CD pipeline setup
+   - Cloud deployment (AWS/GCP/Azure)
+   - Monitoring and logging
+
+**Estimated Duration**: Frontend development - 10-15 hours
